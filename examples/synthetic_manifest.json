@@ -1,0 +1,81 @@
+[
+  {
+    "case_id": "synthetic-increase",
+    "previous": {
+      "asset_id": "synthetic-beam",
+      "region_id": "face-a",
+      "observed_at": "2026-01-01T12:00:00Z",
+      "damage_report": {
+        "image_id": "synthetic_diagonal.png",
+        "score_representation": "per_image_max_scaled_uint8",
+        "damage": {
+          "mask_width_px": 5,
+          "mask_height_px": 5,
+          "threshold": 0.5,
+          "crack_detected": true,
+          "crack_pixels": 5,
+          "crack_area_percent": 20.0,
+          "connected_regions_8": 1,
+          "bounding_box": {
+            "x": 0,
+            "y": 0,
+            "width_px": 5,
+            "height_px": 5
+          },
+          "dominant_orientation_deg": 45.0
+        },
+        "physical_scale_mm_per_pixel": null,
+        "loading_conditions": null,
+        "material_properties": null,
+        "inspection_history": null
+      },
+      "imaging_context": {
+        "view_id": "v",
+        "protocol_id": "p",
+        "model_id": "m"
+      },
+      "diagnosis": null
+    },
+    "current": {
+      "asset_id": "synthetic-beam",
+      "region_id": "face-a",
+      "observed_at": "2026-02-01T12:00:00Z",
+      "damage_report": {
+        "image_id": "later.png",
+        "score_representation": "per_image_max_scaled_uint8",
+        "damage": {
+          "mask_width_px": 5,
+          "mask_height_px": 5,
+          "threshold": 0.5,
+          "crack_detected": true,
+          "crack_pixels": 10,
+          "crack_area_percent": 40.0,
+          "connected_regions_8": 1,
+          "bounding_box": {
+            "x": 0,
+            "y": 0,
+            "width_px": 5,
+            "height_px": 5
+          },
+          "dominant_orientation_deg": 45.0
+        },
+        "physical_scale_mm_per_pixel": null,
+        "loading_conditions": null,
+        "material_properties": null,
+        "inspection_history": null
+      },
+      "imaging_context": {
+        "view_id": "v",
+        "protocol_id": "p",
+        "model_id": "m"
+      },
+      "diagnosis": null
+    },
+    "tolerance_pp": 0.5,
+    "expected": {
+      "comparable": true,
+      "scenario": "increasing",
+      "evidence_statuses": {}
+    }
+  }
+]
