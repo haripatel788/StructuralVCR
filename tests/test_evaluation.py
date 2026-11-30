@@ -30,4 +30,3 @@ class EvaluationTests(unittest.TestCase):
     def test_invalid_label(self):
         self.case['expected']['comparable'] = False
         with self.assertRaises(ValueError): evaluate_cases([self.case])
-
