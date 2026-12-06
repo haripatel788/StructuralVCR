@@ -18,6 +18,9 @@ class RuleTests(unittest.TestCase):
             self.assertEqual(result['status'], 'ready_for_expert_review')
     def test_unknown(self):
         self.assertEqual(assess_requirements(self.record, 'other')['status'], 'unknown_mechanism')
+    def test_fatigue_and_delamination_rules(self):
+        self.assertEqual(assess_requirements(self.record, 'fatigue')['status'], 'insufficient_evidence')
+        self.assertEqual(assess_requirements(self.record, 'delamination')['status'], 'insufficient_evidence')
     def test_invalid_reference(self):
         with self.assertRaises(ValueError): assess_requirements(self.record, 'shear', {'load_history': True})
     def test_invalid_record(self):

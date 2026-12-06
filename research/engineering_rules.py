@@ -6,6 +6,8 @@ RULES = {
     'flexure': ('member_geometry', 'load_history', 'reinforcement_details', 'crack_mapping'),
     'shrinkage': ('material_history', 'curing_conditions', 'restraint_conditions', 'crack_mapping'),
     'corrosion': ('exposure_history', 'reinforcement_details', 'corrosion_inspection', 'crack_mapping'),
+    'fatigue': ('load_history', 'stress_cycles', 'material_toughness', 'crack_mapping'),
+    'delamination': ('nde_inspection', 'exposure_history', 'member_geometry', 'crack_mapping'),
 }
 
 
