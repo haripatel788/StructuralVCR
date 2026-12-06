@@ -48,3 +48,10 @@ class VerificationTests(unittest.TestCase):
     def test_invalid_references(self):
         self.b['diagnosis'] = None
         with self.assertRaises(ValueError): verify_hypotheses(self.a, self.b, .5, {'load_history': True})
+
+    def test_mechanics_assessment_included(self):
+        self.b['structural_context'] = {'member_axis_deg': 0.0}
+        r = verify_hypotheses(self.a, self.b, .5)
+        mech = r['hypotheses'][0]['mechanics_assessment']
+        self.assertEqual(mech['canonical_mechanism'], 'shear')
+        self.assertEqual(mech['overall_consistency'], 'consistent')

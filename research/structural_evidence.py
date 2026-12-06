@@ -21,6 +21,12 @@ def validate_inspection(record):
     imaging = record.get('imaging_context')
     if imaging is not None and not isinstance(imaging, dict):
         raise ValueError('Expected imaging context object or null')
+    structural = record.get('structural_context')
+    if structural is not None and not isinstance(structural, dict):
+        raise ValueError('Expected structural context object or null')
+    nde = record.get('damage_report', {}).get('nde_measurements') if isinstance(record.get('damage_report'), dict) else None
+    if nde is not None and not isinstance(nde, dict):
+        raise ValueError('Expected nde_measurements object or null')
     diagnosis = record.get('diagnosis')
     response = None
     if diagnosis is not None:
@@ -33,4 +39,6 @@ def validate_inspection(record):
             raise ValueError('Parsed diagnosis mismatch')
     return deepcopy(dict(asset_id=record['asset_id'], region_id=record['region_id'],
                          observed_at=timestamp.astimezone(timezone.utc).isoformat(),
-                         evidence=evidence, imaging_context=imaging, diagnosis=response))
+                         evidence=evidence, imaging_context=imaging,
+                         structural_context=structural, nde_measurements=nde,
+                         diagnosis=response))
